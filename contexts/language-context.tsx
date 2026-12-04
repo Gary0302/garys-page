@@ -31,6 +31,24 @@ const translations: Translations = {
     "section.projects": "Projects",
     "section.activity": "GitHub Activity",
     "section.publications": "Publications",
+    "section.apps": "Apps",
+
+    // Apps
+    "apps.new": "New",
+    "apps.opensWebsite": "website, opens in a new tab",
+    "apps.download": "Download",
+    "apps.source": "GitHub",
+    "apps.viewAll": "See all apps",
+    "apps.teaser": "Small, native Mac apps I've built. Free and open source.",
+    "apps.eyebrow": "Apps",
+    "apps.title1": "Small apps",
+    "apps.title2": "for the Mac",
+    "apps.subtitle": "Native, lightweight macOS apps I've built. Every one is free and open source.",
+    "apps.statPlatform": "macOS",
+    "apps.statPrice": "Free & open source",
+    "apps.feedback": "Found a bug or have an idea? Open an issue on the app's GitHub page.",
+    "apps.moreOnGithub": "More projects on GitHub",
+    "apps.listLabel": "Apps by Gary Yang",
 
     // Education
     "education.ucsc": "University of California, Santa Cruz",
@@ -153,6 +171,24 @@ const translations: Translations = {
     "section.projects": "專案",
     "section.activity": "GitHub 活動",
     "section.publications": "學術發表",
+    "section.apps": "應用程式",
+
+    // Apps
+    "apps.new": "新推出",
+    "apps.opensWebsite": "官方網站（在新分頁開啟）",
+    "apps.download": "下載",
+    "apps.source": "GitHub",
+    "apps.viewAll": "查看所有應用程式",
+    "apps.teaser": "我做的原生 Mac 小工具，全部免費開源。",
+    "apps.eyebrow": "應用程式",
+    "apps.title1": "為 Mac 打造的",
+    "apps.title2": "小工具",
+    "apps.subtitle": "原生、輕量的 macOS App，每一個都免費開源。",
+    "apps.statPlatform": "macOS",
+    "apps.statPrice": "免費開源",
+    "apps.feedback": "發現問題或有想法？歡迎到該 App 的 GitHub 頁面開 issue。",
+    "apps.moreOnGithub": "GitHub 上的更多專案",
+    "apps.listLabel": "楊富鈞的應用程式",
 
     // Education
     "education.ucsc": "加州大學聖克魯茲分校",

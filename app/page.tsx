@@ -21,12 +21,16 @@ import {
   FolderGit2,
   ExternalLink,
   ArrowUpRight,
+  LayoutGrid,
+  ArrowRight,
 } from "lucide-react"
+import { AppCard } from "@/components/app-card"
 import { GitHubCalendar } from "@/components/github-calendar"
 import { GitHubProjects } from "@/components/github-projects"
 import { LanguageToggle } from "@/components/language-toggle"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { useLanguage } from "@/contexts/language-context"
+import { apps } from "@/lib/apps"
 
 function SectionHeading({
   icon: Icon,
@@ -109,26 +113,33 @@ export default function Portfolio() {
       <div className="relative flex flex-col min-h-screen overscroll-y-none">
         <header className="sticky top-0 z-30 w-full bg-background-light/70 dark:bg-background-dark/70 backdrop-blur-md border-b border-gray-200/70 dark:border-gray-800/70">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between h-16">
+            <div className="flex items-center justify-between gap-4 h-16">
               <a href="#hero" className="flex items-center gap-2.5 cursor-pointer group">
                 <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary text-white font-bold text-sm shadow-sm shadow-primary/30 group-hover:shadow-primary/50 transition-shadow duration-200">
                   GY
                 </span>
-                <h1 className="text-lg font-bold tracking-tight text-gray-900 dark:text-white">Gary Yang</h1>
+                <h1 className="text-lg font-bold tracking-tight whitespace-nowrap text-gray-900 dark:text-white">Gary Yang</h1>
               </a>
               <div className="flex items-center gap-2">
-                <nav className="hidden lg:flex items-center gap-1">
+                <nav className="hidden xl:flex items-center">
                   {navItems.map((item) => (
                     <a
                       key={item.href}
-                      className="px-3 py-1.5 rounded-full text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors duration-200"
+                      className="px-2 py-1.5 rounded-full text-sm font-medium whitespace-nowrap text-gray-600 dark:text-gray-300 hover:text-primary hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors duration-200"
                       href={item.href}
                     >
                       {item.label}
                     </a>
                   ))}
+                  <span className="mx-1.5 h-5 w-px bg-gray-200 dark:bg-gray-700" aria-hidden="true"></span>
                   <Link
-                    className="ml-1 text-sm font-semibold px-4 py-1.5 rounded-full bg-primary text-white hover:bg-primary/90 shadow-sm shadow-primary/30 transition-colors duration-200"
+                    className="px-2.5 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap text-gray-900 dark:text-white hover:text-primary hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors duration-200"
+                    href="/apps"
+                  >
+                    {t("section.apps")}
+                  </Link>
+                  <Link
+                    className="ml-1.5 whitespace-nowrap text-sm font-semibold px-4 py-1.5 rounded-full bg-primary text-white hover:bg-primary/90 shadow-sm shadow-primary/30 transition-colors duration-200"
                     href="/notes"
                   >
                     {t("notes.title")}
@@ -138,7 +149,7 @@ export default function Portfolio() {
                 <ThemeToggle />
                 <button
                   type="button"
-                  className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200 cursor-pointer"
+                  className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200 cursor-pointer"
                   aria-label={menuOpen ? "Close menu" : "Open menu"}
                   aria-expanded={menuOpen}
                   onClick={() => setMenuOpen((open) => !open)}
@@ -148,7 +159,7 @@ export default function Portfolio() {
               </div>
             </div>
             {menuOpen && (
-              <nav className="lg:hidden pb-4 border-t border-gray-200 dark:border-gray-800 pt-3 grid grid-cols-2 gap-1">
+              <nav className="xl:hidden pb-4 border-t border-gray-200 dark:border-gray-800 pt-3 grid grid-cols-2 gap-1">
                 {navItems.map((item) => (
                   <a
                     key={item.href}
@@ -159,6 +170,13 @@ export default function Portfolio() {
                     {item.label}
                   </a>
                 ))}
+                <Link
+                  className="px-3 py-2 rounded-lg text-sm font-semibold text-primary hover:bg-primary/10 transition-colors duration-200"
+                  href="/apps"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {t("section.apps")}
+                </Link>
                 <Link
                   className="px-3 py-2 rounded-lg text-sm font-semibold text-primary hover:bg-primary/10 transition-colors duration-200"
                   href="/notes"
@@ -227,8 +245,27 @@ export default function Portfolio() {
                 </p>
               </section>
 
+              <section id="apps" className="scroll-mt-24">
+                <SectionHeading icon={LayoutGrid} index="02">{t("section.apps")}</SectionHeading>
+                <p className="-mt-3 mb-6 text-gray-600 dark:text-gray-400 max-w-prose">{t("apps.teaser")}</p>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {apps.map((app) => (
+                    <li key={app.slug}>
+                      <AppCard app={app} variant="compact" headingLevel="h4" />
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/apps"
+                  className="group mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-blue-700 dark:text-sky-400 hover:underline underline-offset-4 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  {t("apps.viewAll")}
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+                </Link>
+              </section>
+
               <section id="education" className="scroll-mt-24">
-                <SectionHeading icon={GraduationCap} index="02">{t("section.education")}</SectionHeading>
+                <SectionHeading icon={GraduationCap} index="03">{t("section.education")}</SectionHeading>
                 <ol className="relative border-l-2 border-primary/20 ml-2 space-y-10">
                   <li className="pl-8 relative">
                     <span
@@ -250,7 +287,7 @@ export default function Portfolio() {
               </section>
 
               <section id="publications" className="scroll-mt-24">
-                <SectionHeading icon={FileText} index="03">{t("section.publications")}</SectionHeading>
+                <SectionHeading icon={FileText} index="04">{t("section.publications")}</SectionHeading>
                 <Card className="p-6 sm:p-8">
                   <div className="mb-3">
                     <Badge>{t("publication.newinml.badge1")}</Badge>
@@ -271,7 +308,7 @@ export default function Portfolio() {
               </section>
 
               <section id="languages" className="scroll-mt-24">
-                <SectionHeading icon={Languages} index="04">{t("section.languages")}</SectionHeading>
+                <SectionHeading icon={Languages} index="05">{t("section.languages")}</SectionHeading>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                   {[
                     { initial: "中", key: "language.mandarin" },
@@ -290,7 +327,7 @@ export default function Portfolio() {
               </section>
 
               <section id="skills" className="scroll-mt-24">
-                <SectionHeading icon={Code} index="05">{t("section.skills")}</SectionHeading>
+                <SectionHeading icon={Code} index="06">{t("section.skills")}</SectionHeading>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <Card className="p-6">
                     <h4 className="text-base font-semibold text-gray-900 dark:text-white mb-4">{t("skills.programming")}</h4>
@@ -312,7 +349,7 @@ export default function Portfolio() {
               </section>
 
               <section id="competitions" className="scroll-mt-24">
-                <SectionHeading icon={Trophy} index="06">{t("section.competitions")}</SectionHeading>
+                <SectionHeading icon={Trophy} index="07">{t("section.competitions")}</SectionHeading>
                 <div className="space-y-5">
                   <Card className="p-6 sm:p-8">
                     <div className="flex flex-wrap items-start justify-between mb-3 gap-2">
@@ -381,7 +418,7 @@ export default function Portfolio() {
               </section>
 
               <section id="achievements" className="scroll-mt-24">
-                <SectionHeading icon={Award} index="07">{t("section.achievements")}</SectionHeading>
+                <SectionHeading icon={Award} index="08">{t("section.achievements")}</SectionHeading>
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {[
                     "achievement.publication",
@@ -404,7 +441,7 @@ export default function Portfolio() {
               </section>
 
               <section id="inventions" className="scroll-mt-24">
-                <SectionHeading icon={Lightbulb} index="08">{t("section.inventions")}</SectionHeading>
+                <SectionHeading icon={Lightbulb} index="09">{t("section.inventions")}</SectionHeading>
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {["invention.fan", "invention.mop", "invention.insulin", "invention.wifi"].map((key) => (
                     <li key={key}>
@@ -420,12 +457,12 @@ export default function Portfolio() {
               </section>
 
               <section id="github-activity" className="scroll-mt-24">
-                <SectionHeading icon={Activity} index="09">{t("section.activity")}</SectionHeading>
+                <SectionHeading icon={Activity} index="10">{t("section.activity")}</SectionHeading>
                 <GitHubCalendar username="Gary0302" />
               </section>
 
               <section id="projects" className="scroll-mt-24">
-                <SectionHeading icon={FolderGit2} index="10">{t("section.projects")}</SectionHeading>
+                <SectionHeading icon={FolderGit2} index="11">{t("section.projects")}</SectionHeading>
                 <div className="space-y-12">
                   <GitHubProjects username="Gary0302" limit={6} />
                 </div>
