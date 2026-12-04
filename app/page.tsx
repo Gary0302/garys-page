@@ -248,7 +248,7 @@ export default function Portfolio() {
               <section id="apps" className="scroll-mt-24">
                 <SectionHeading icon={LayoutGrid} index="02">{t("section.apps")}</SectionHeading>
                 <p className="-mt-3 mb-6 text-gray-600 dark:text-gray-400 max-w-prose">{t("apps.teaser")}</p>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {apps.map((app) => (
                     <li key={app.slug}>
                       <AppCard app={app} variant="compact" headingLevel="h4" />

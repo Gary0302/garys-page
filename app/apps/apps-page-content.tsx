@@ -51,7 +51,7 @@ export function AppsPageContent() {
         </section>
 
         <section aria-label={t("apps.listLabel")} className="pb-12">
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <ul className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {apps.map((app, i) => (
               <li key={app.slug} className="animate-fade-in-up" style={{ animationDelay: `${100 + i * 80}ms` }}>
                 <AppCard app={app} variant="full" headingLevel="h2" priority />
